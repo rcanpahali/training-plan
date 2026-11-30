@@ -53,9 +53,20 @@ export default function Lightbox({ exercise, onClose }: LightboxProps) {
       </div>
       <img
         src={exercise.image}
-        alt=""
+        alt={exercise.name}
+        style={{ filter: 'invert(1)' }}
         className="lightbox-img max-w-full max-h-[60vh] rounded-2xl object-contain"
       />
+      <div className="text-xs text-[var(--text-muted)] text-center">
+        Artwork by{' '}
+        <a href="https://alexmollard.github.io/Open-Exercise-Art/" target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="underline">
+          Open Exercise Art / Alex Mollard
+        </a>
+        {' · '}
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="underline">
+          CC BY-SA 4.0
+        </a>
+      </div>
       <div className="flex items-center gap-3">
         <span className="text-lg font-semibold text-[var(--text)] text-center">{exercise.name}</span>
         <CopyBtn className={copied ? 'copied' : ''} onClick={copyName}>

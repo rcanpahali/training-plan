@@ -28,6 +28,7 @@ const Thumb = styled.div`
     height: 100%;
     object-fit: contain;
     display: block;
+    filter: invert(1);
   }
 `
 
@@ -50,7 +51,7 @@ export default function ExerciseRow({ exercise, active, onEnlarge }: ExerciseRow
     <Row className="py-3.5 border-b border-[var(--line)] cursor-pointer" onClick={() => onEnlarge(exercise)}>
       <div className="flex items-center gap-3">
         <Thumb>
-          <img src={exercise.image} alt="" />
+          <img src={exercise.image} alt={exercise.name} />
           <SetsBadge className="font-display tabular">{exercise.sets}</SetsBadge>
         </Thumb>
         <div className="flex-1 min-w-0">

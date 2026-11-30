@@ -18,7 +18,7 @@ There are 2 files:
   - The exercise name
   - A **YouTube** button (searches YouTube for that exercise)
   - A **Google** button (searches Google for that exercise)
-- Images come from weighttraining.guide
+- Images are currently hosted by [Open Exercise Art / Alex Mollard](https://alexmollard.github.io/Open-Exercise-Art/) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Original SVG files are unchanged; CSS inverts the ink to white. See `plan.md` for the exercise mapping and review notes.
 - Training photos may be similar, no need to perfectly match, https://weighttraining.guide/?s=test search page can be used when
 
 ## Important rule: how to make changes
