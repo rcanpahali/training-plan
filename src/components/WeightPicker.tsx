@@ -69,7 +69,7 @@ const Indicator = styled.div`
   pointer-events: none;
 `
 
-const StepBtn = styled.div`
+const StepButton = styled.button`
   flex: 0 0 44px;
   width: 44px;
   height: 44px;
@@ -83,6 +83,7 @@ const StepBtn = styled.div`
   font-family: var(--font-display);
   font-size: 20px;
   font-weight: 800;
+  cursor: pointer;
   user-select: none;
 
   &:active {
@@ -170,9 +171,9 @@ export default function WeightPicker({ exerciseKey, defaultValue, even, active }
 
   return (
     <div className="mt-3 flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
-      <StepBtn onClick={() => nudge(-1)} aria-label="Decrease weight">
+      <StepButton type="button" onClick={() => nudge(-1)} aria-label="Decrease weight">
         −
-      </StepBtn>
+      </StepButton>
       <PickerWrap>
         <PickerScroll ref={scrollRef} onScroll={handleScroll}>
           <Spacer />
@@ -198,9 +199,9 @@ export default function WeightPicker({ exerciseKey, defaultValue, even, active }
         </PickerScroll>
         <Indicator />
       </PickerWrap>
-      <StepBtn onClick={() => nudge(1)} aria-label="Increase weight">
+      <StepButton type="button" onClick={() => nudge(1)} aria-label="Increase weight">
         +
-      </StepBtn>
+      </StepButton>
     </div>
   )
 }
