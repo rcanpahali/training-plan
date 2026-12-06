@@ -10,50 +10,66 @@ interface ExerciseCountsProps {
   onClose: () => void
 }
 
-const Field = styled.label`
-  display: flex;
+const CountRow = styled.div`
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
   min-width: 0;
-  min-height: 44px;
-  padding: 0 4px;
-  border-bottom: 1px solid var(--text-faint);
-  color: var(--text-muted);
-  font-size: 13px;
+`
 
-  &:focus-within {
-    border-color: var(--text);
+const StepPair = styled.div`
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-raised);
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: var(--text);
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+    user-select: none;
   }
 
-  input {
-    width: 0;
-    flex: 1;
-    min-width: 0;
-    height: 100%;
-    text-align: right;
-    color: var(--text);
-    font-size: 16px;
-    font-weight: 700;
-    outline: none;
+  button:first-of-type {
+    border-radius: 9px 0 0 9px;
+  }
 
-    &::selection {
-      background: var(--text-faint);
-      color: var(--text);
-    }
+  button:last-of-type {
+    border-left: 1px solid var(--line);
+    border-radius: 0 9px 9px 0;
+  }
+
+  button:enabled:active {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  button:focus-visible {
+    outline: 1px solid var(--text);
+    outline-offset: -2px;
+  }
+
+  button:disabled {
+    opacity: 0.4;
+    cursor: default;
   }
 `
 
 export default function ExerciseCounts({ id, sets, reps, onChange, onClose }: ExerciseCountsProps) {
   return (
-    <form
+    <div
       id={id}
+      role="group"
       aria-label="Sets and reps"
-      className="mt-2 grid max-w-[378px] grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-end gap-3"
+      className="mt-2.5 grid max-w-[378px] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5"
       onClick={(event) => event.stopPropagation()}
-      onSubmit={(event) => {
-        event.preventDefault()
-        onClose()
-      }}
       onKeyDown={(event) => {
         if (event.key === 'Escape') {
           event.preventDefault()
@@ -65,30 +81,29 @@ export default function ExerciseCounts({ id, sets, reps, onChange, onClose }: Ex
         const label = field === 'sets' ? 'Sets' : 'Reps'
         const value = field === 'sets' ? sets : reps
         return (
-          <Field key={field}>
-            {label}
-            <input
-              className="font-display tabular"
-              type="text"
-              inputMode="numeric"
-              defaultValue={value}
-              onFocus={(event) => event.currentTarget.select()}
-              onChange={(event) => {
-                const text = event.currentTarget.value
-                const next = Number(text)
-                if (/^\d+$/.test(text) && Number.isSafeInteger(next) && next > 0) onChange(field, next)
-              }}
-              onBlur={(event) => { event.currentTarget.value = String(value) }}
-            />
-          </Field>
+          <CountRow key={field} className="col-start-1">
+            <span className="pl-1 text-[13px] text-[var(--text-muted)]">{label}</span>
+            <output className="font-display tabular truncate text-right text-base font-bold" aria-label={label}>
+              {value}
+            </output>
+            <StepPair className="font-display">
+              <button type="button" aria-label={`Decrease ${field}`} onClick={() => onChange(field, value - 1)} disabled={value === 1}>
+                −
+              </button>
+              <button type="button" aria-label={`Increase ${field}`} onClick={() => onChange(field, value + 1)} disabled={value === Number.MAX_SAFE_INTEGER}>
+                +
+              </button>
+            </StepPair>
+          </CountRow>
         )
       })}
       <button
-        type="submit"
-        className="h-11 cursor-pointer rounded-[10px] border border-[var(--line)] bg-[var(--bg-raised)] px-3 text-sm font-semibold text-[var(--text)]"
+        type="button"
+        onClick={onClose}
+        className="col-start-2 row-span-2 row-start-1 h-11 cursor-pointer rounded-[10px] border border-[var(--line)] bg-[var(--bg-raised)] px-3 text-sm font-semibold text-[var(--text)]"
       >
         Done
       </button>
-    </form>
+    </div>
   )
 }
