@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { readExerciseValue, saveExerciseValue } from '../data/exerciseStorage'
 
 function clamp(val: number, even: boolean) {
   val = Math.round(val)
@@ -8,15 +9,17 @@ function clamp(val: number, even: boolean) {
 
 export function useWeight(key: string, defaultValue: number, even: boolean) {
   const step = even ? 2 : 1
+  const storageKey = `weight_${key}`
 
   const [value, setValue] = useState(() => {
-    const saved = localStorage.getItem('weight_' + key)
-    return clamp(saved !== null ? parseFloat(saved) : defaultValue, even)
+    const saved = readExerciseValue(storageKey)
+    return clamp(saved ?? defaultValue, even)
   })
 
   const set = (val: number) => {
     const clamped = clamp(val, even)
-    localStorage.setItem('weight_' + key, String(clamped))
+    if (clamped === value) return
+    saveExerciseValue(storageKey, clamped)
     setValue(clamped)
   }
 

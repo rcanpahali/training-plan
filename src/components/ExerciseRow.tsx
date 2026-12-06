@@ -1,5 +1,6 @@
 import styled from '@emotion/styled'
 import { useId, useRef, useState } from 'react'
+import { readExerciseValue, saveExerciseValue } from '../data/exerciseStorage'
 import type { Exercise } from '../data/exercises'
 import ExerciseCounts, { type CountField } from './ExerciseCounts'
 import WeightPicker from './WeightPicker'
@@ -64,8 +65,8 @@ const BadgeLabel = styled.span`
 `
 
 function readCount(exerciseKey: string, field: CountField) {
-  const saved = Number(localStorage.getItem(`${field}_${exerciseKey}`))
-  return Number.isSafeInteger(saved) && saved > 0 ? saved : undefined
+  const saved = readExerciseValue(`${field}_${exerciseKey}`)
+  return saved !== undefined && Number.isSafeInteger(saved) && saved > 0 ? saved : undefined
 }
 
 export default function ExerciseRow({ exercise, active, onEnlarge }: ExerciseRowProps) {
@@ -82,7 +83,7 @@ export default function ExerciseRow({ exercise, active, onEnlarge }: ExerciseRow
   const badgeReps = counts.reps ?? prescribedReps
 
   const updateCount = (field: CountField, value: number) => {
-    localStorage.setItem(`${field}_${exercise.key}`, String(value))
+    saveExerciseValue(`${field}_${exercise.key}`, value)
     setCounts((current) => ({ ...current, [field]: value }))
   }
 

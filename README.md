@@ -2,6 +2,12 @@
 
 This project is a personal workout tracker. It has a simple mobile app (HTML file) that shows your gym program, with exercise images and quick links to YouTube/Google for each move.
 
+## Local workout storage
+
+Run `npm install` and `npm run dev` with Node.js 22.13 or newer. The local app saves weights, sets, and reps in `~/.training-plan/training.sqlite`. `npm run preview` uses the same file after a build.
+
+The first local load imports saved exercise values from the same browser and app URL. Existing database values take precedence. The GitHub Pages version uses browser storage.
+
 ## What's in this project
 
 There are 2 files:
