@@ -83,7 +83,7 @@ export default function ExerciseRow({ exercise, active, onEnlarge }: ExerciseRow
   const badgeReps = counts.reps ?? prescribedReps
 
   const updateCount = (field: CountField, value: number) => {
-    saveExerciseValue(`${field}_${exercise.key}`, value)
+    saveExerciseValue(`${field}_${exercise.key}`, value, { debounce: true })
     setCounts((current) => ({ ...current, [field]: value }))
   }
 

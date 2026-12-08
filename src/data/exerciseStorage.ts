@@ -1,8 +1,11 @@
 import { isExerciseValue } from './exerciseValues'
 
 const endpoint = `${import.meta.env.BASE_URL}api/exercise-values`
+const saveDelayMs = 400
 let databaseValues: Record<string, number> | undefined
 let pendingWrite = Promise.resolve()
+let debouncedValues: Record<string, number> = {}
+let saveTimer: ReturnType<typeof setTimeout> | undefined
 
 function sendValues(method: 'POST' | 'PUT', values: Record<string, number>) {
   return fetch(endpoint, {
@@ -42,18 +45,42 @@ export function readExerciseValue(key: string) {
   return saved === null ? undefined : Number(saved)
 }
 
-export function saveExerciseValue(key: string, value: number) {
+function writeExerciseValues(values: Record<string, number>) {
+  pendingWrite = pendingWrite.then(async () => {
+    const response = await sendValues('PUT', values)
+    if (!response.ok) throw new Error('Could not save exercise values')
+  }).catch((error) => {
+    console.error(error)
+    window.alert('This exercise change could not be saved to SQLite. Try editing the value again.')
+  })
+}
+
+function flushDebouncedValues() {
+  if (saveTimer === undefined) return
+
+  clearTimeout(saveTimer)
+  saveTimer = undefined
+  writeExerciseValues(debouncedValues)
+  debouncedValues = {}
+}
+
+window.addEventListener('pagehide', flushDebouncedValues)
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') flushDebouncedValues()
+})
+
+export function saveExerciseValue(key: string, value: number, { debounce = false } = {}) {
   if (!databaseValues) {
     localStorage.setItem(key, String(value))
     return
   }
 
   databaseValues[key] = value
-  pendingWrite = pendingWrite.then(async () => {
-    const response = await sendValues('PUT', { [key]: value })
-    if (!response.ok) throw new Error('Could not save the exercise value')
-  }).catch((error) => {
-    console.error(error)
-    window.alert('This exercise change could not be saved to SQLite. Try editing the value again.')
-  })
+  if (debounce) {
+    debouncedValues[key] = value
+    clearTimeout(saveTimer)
+    saveTimer = setTimeout(flushDebouncedValues, saveDelayMs)
+  } else {
+    writeExerciseValues({ [key]: value })
+  }
 }
