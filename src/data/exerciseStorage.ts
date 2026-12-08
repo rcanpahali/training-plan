@@ -41,11 +41,18 @@ export async function connectExerciseStorage() {
 
 export function readExerciseValue(key: string) {
   if (databaseValues) return databaseValues[key]
-  const saved = localStorage.getItem(key)
+  const saved = debouncedValues[key] ?? localStorage.getItem(key)
   return saved === null ? undefined : Number(saved)
 }
 
 function writeExerciseValues(values: Record<string, number>) {
+  if (!databaseValues) {
+    for (const [key, value] of Object.entries(values)) {
+      localStorage.setItem(key, String(value))
+    }
+    return
+  }
+
   pendingWrite = pendingWrite.then(async () => {
     const response = await sendValues('PUT', values)
     if (!response.ok) throw new Error('Could not save exercise values')
@@ -60,8 +67,9 @@ function flushDebouncedValues() {
 
   clearTimeout(saveTimer)
   saveTimer = undefined
-  writeExerciseValues(debouncedValues)
+  const values = debouncedValues
   debouncedValues = {}
+  writeExerciseValues(values)
 }
 
 window.addEventListener('pagehide', flushDebouncedValues)
@@ -70,12 +78,7 @@ document.addEventListener('visibilitychange', () => {
 })
 
 export function saveExerciseValue(key: string, value: number, { debounce = false } = {}) {
-  if (!databaseValues) {
-    localStorage.setItem(key, String(value))
-    return
-  }
-
-  databaseValues[key] = value
+  if (databaseValues) databaseValues[key] = value
   if (debounce) {
     debouncedValues[key] = value
     clearTimeout(saveTimer)

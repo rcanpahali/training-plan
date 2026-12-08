@@ -1,4 +1,5 @@
 import styled from '@emotion/styled'
+import { Fragment } from 'react'
 
 export type CountField = 'sets' | 'reps'
 
@@ -10,16 +11,9 @@ interface ExerciseCountsProps {
   onClose: () => void
 }
 
-const CountRow = styled.div`
-  display: grid;
-  grid-template-columns: 2.25rem minmax(0, max-content);
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-`
-
 const StepPair = styled.div`
-  display: flex;
+  display: grid;
+  grid-template-columns: 44px minmax(44px, 1fr) 44px;
   align-items: center;
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -28,7 +22,6 @@ const StepPair = styled.div`
   button {
     display: grid;
     place-items: center;
-    flex: 0 0 44px;
     height: 44px;
     color: var(--text);
     font-size: 20px;
@@ -70,7 +63,7 @@ export default function ExerciseCounts({ id, sets, reps, onChange, onClose }: Ex
       id={id}
       role="group"
       aria-label="Sets and reps"
-      className="mt-2.5 grid rounded-xl bg-[var(--bg-raised)] px-3 py-2.5 gap-1.5"
+      className="mt-2.5 grid grid-cols-[max-content_minmax(0,max-content)] items-center gap-x-2 gap-y-1.5 rounded-xl bg-[var(--bg-raised)] px-3 py-2.5 text-left"
       onClick={(event) => event.stopPropagation()}
       onKeyDown={(event) => {
         if (event.key === 'Escape') {
@@ -84,20 +77,20 @@ export default function ExerciseCounts({ id, sets, reps, onChange, onClose }: Ex
         const labelId = `${id}-${field}`
         const value = field === 'sets' ? sets : reps
         return (
-          <CountRow key={field}>
-            <span id={labelId} className="text-[15px] font-semibold text-[var(--text)]">{label}</span>
+          <Fragment key={field}>
+            <span id={labelId} className="text-[15px] font-bold text-[var(--text)]">{label}</span>
             <StepPair className="font-display tabular">
               <button type="button" aria-label={`Decrease ${field}`} onClick={() => onChange(field, value - 1)} disabled={value === 1}>
                 −
               </button>
-              <output className="min-w-11 truncate px-2 text-center text-base font-bold" aria-labelledby={labelId}>
+              <output className="truncate px-2 text-base font-bold" aria-labelledby={labelId}>
                 {value}
               </output>
               <button type="button" aria-label={`Increase ${field}`} onClick={() => onChange(field, value + 1)} disabled={value === Number.MAX_SAFE_INTEGER}>
                 +
               </button>
             </StepPair>
-          </CountRow>
+          </Fragment>
         )
       })}
     </div>

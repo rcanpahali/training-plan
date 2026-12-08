@@ -105,7 +105,7 @@ export default function ExerciseRow({ exercise, active, onEnlarge }: ExerciseRow
             aria-controls={editing ? editorId : undefined}
             onClick={(event) => {
               event.stopPropagation()
-              setEditing(!editing)
+              setEditing((current) => !current)
             }}
           >
             <BadgeLabel className="font-display tabular">
