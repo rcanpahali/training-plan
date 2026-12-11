@@ -5,7 +5,6 @@ export interface Exercise {
   sets: string
   image: string
   default: number
-  even: boolean
 }
 
 export type DayAccent = 'blue' | 'gold' | 'green'
@@ -32,7 +31,6 @@ export const days: Day[] = [
         sets: '4 × 5',
         image: 'https://alexmollard.github.io/Open-Exercise-Art/svg/machine-chest-press.svg',
         default: 40,
-        even: false,
       },
       {
         key: 'overhead-press',
@@ -40,7 +38,6 @@ export const days: Day[] = [
         sets: '3 × 6',
         image: 'https://alexmollard.github.io/Open-Exercise-Art/svg/overhead-press.svg',
         default: 30,
-        even: false,
       },
       {
         key: 'lat-pulldown',
@@ -48,7 +45,6 @@ export const days: Day[] = [
         sets: '4 × 6',
         image: 'https://alexmollard.github.io/Open-Exercise-Art/svg/wide-grip-lat-pulldown.svg',
         default: 75,
-        even: false,
       },
       {
         key: 'chest-supported-row',
@@ -57,7 +53,6 @@ export const days: Day[] = [
         sets: '3 × 8',
         image: 'https://alexmollard.github.io/Open-Exercise-Art/svg/chest-supported-row.svg',
         default: 18,
-        even: false,
       },
       {
         key: 'db-lateral-raise',
@@ -66,7 +61,6 @@ export const days: Day[] = [
         sets: '4 × 12–15',
         image: 'https://alexmollard.github.io/Open-Exercise-Art/svg/lateral-raise.svg',
         default: 10,
-        even: true,
       },
       {
         key: 'hammer-curl',
@@ -74,7 +68,6 @@ export const days: Day[] = [
         sets: '4 × 6',
         image: 'https://alexmollard.github.io/Open-Exercise-Art/svg/hammer-curl-across-body.svg',
         default: 16,
-        even: true,
       },
       {
         key: 'rope-pushdown',
@@ -82,7 +75,6 @@ export const days: Day[] = [
         sets: '4 × 10',
         image: 'https://alexmollard.github.io/Open-Exercise-Art/svg/rope-triceps-pushdown.svg',
         default: 40,
-        even: false,
       },
       {
         key: 'incline-db-curl',
@@ -90,7 +82,6 @@ export const days: Day[] = [
         sets: '3 × 10',
         image: 'https://alexmollard.github.io/Open-Exercise-Art/svg/incline-dumbbell-curl.svg',
         default: 8,
-        even: true,
       },
     ],
   },
@@ -106,7 +97,6 @@ export const days: Day[] = [
         sets: '4 × 10–12',
         image: 'https://alexmollard.github.io/Open-Exercise-Art/svg/leg-press.svg',
         default: 72,
-        even: false,
       },
       {
         key: 'back-extension',
@@ -114,7 +104,6 @@ export const days: Day[] = [
         sets: '3 × 10–12',
         image: 'https://alexmollard.github.io/Open-Exercise-Art/svg/back-extension.svg',
         default: 15,
-        even: false,
       },
       {
         key: 'leg-extension',
@@ -122,7 +111,6 @@ export const days: Day[] = [
         sets: '3 × 12',
         image: 'https://alexmollard.github.io/Open-Exercise-Art/svg/leg-extension.svg',
         default: 60,
-        even: false,
       },
       {
         key: 'seated-leg-curl',
@@ -130,7 +118,6 @@ export const days: Day[] = [
         sets: '3 × 12',
         image: 'https://alexmollard.github.io/Open-Exercise-Art/svg/seated-leg-curl.svg',
         default: 40,
-        even: false,
       },
       {
         key: 'cable-lateral-raise-wed',
@@ -139,7 +126,6 @@ export const days: Day[] = [
         sets: '3 × 15',
         image: 'https://alexmollard.github.io/Open-Exercise-Art/svg/cable-lateral-raise.svg',
         default: 25,
-        even: false,
       },
       {
         key: 'face-pull',
@@ -147,7 +133,6 @@ export const days: Day[] = [
         sets: '3 × 15',
         image: 'https://alexmollard.github.io/Open-Exercise-Art/svg/face-pull.svg',
         default: 105,
-        even: false,
       },
       {
         key: 'cable-crunch',
@@ -155,7 +140,6 @@ export const days: Day[] = [
         sets: '3 × 15',
         image: 'https://alexmollard.github.io/Open-Exercise-Art/svg/cable-crunch.svg',
         default: 70,
-        even: false,
       },
     ],
   },
@@ -172,7 +156,6 @@ export const days: Day[] = [
         sets: '4 × 8',
         image: 'https://alexmollard.github.io/Open-Exercise-Art/svg/incline-dumbbell-press.svg',
         default: 20,
-        even: true,
       },
       {
         key: 'db-shoulder-press',
@@ -180,7 +163,6 @@ export const days: Day[] = [
         sets: '3 × 10',
         image: 'https://alexmollard.github.io/Open-Exercise-Art/svg/dumbbell-shoulder-press.svg',
         default: 18,
-        even: true,
       },
       {
         key: 'cable-row-fri',
@@ -188,7 +170,6 @@ export const days: Day[] = [
         sets: '4 × 10–12',
         image: 'https://alexmollard.github.io/Open-Exercise-Art/svg/seated-cable-row.svg',
         default: 70,
-        even: false,
       },
       {
         key: 'cable-lateral-raise-fri',
@@ -197,7 +178,6 @@ export const days: Day[] = [
         sets: '3 × 15',
         image: 'https://alexmollard.github.io/Open-Exercise-Art/svg/cable-lateral-raise.svg',
         default: 25,
-        even: false,
       },
       {
         key: 'rear-delt-raise',
@@ -205,7 +185,6 @@ export const days: Day[] = [
         sets: '3 × 15',
         image: 'https://alexmollard.github.io/Open-Exercise-Art/svg/lying-rear-lateral-raise.svg',
         default: 8,
-        even: true,
       },
       {
         key: 'preacher-curl',
@@ -214,7 +193,6 @@ export const days: Day[] = [
         sets: '4 × 10',
         image: 'https://alexmollard.github.io/Open-Exercise-Art/svg/preacher-curl.svg',
         default: 12,
-        even: false,
       },
       {
         key: 'overhead-triceps',
@@ -222,7 +200,6 @@ export const days: Day[] = [
         sets: '4 × 12',
         image: 'https://alexmollard.github.io/Open-Exercise-Art/svg/overhead-cable-extension.svg',
         default: 35,
-        even: false,
       },
     ],
   },

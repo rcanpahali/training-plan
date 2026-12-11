@@ -1,27 +1,24 @@
 import { useState } from 'react'
 import { readExerciseValue, saveExerciseValue } from '../data/exerciseStorage'
 
-function clamp(val: number, even: boolean) {
-  val = Math.round(val)
-  if (even && val % 2 !== 0) val = Math.round(val / 2) * 2
-  return val < 0 ? 0 : val
+function clamp(value: number) {
+  return Math.max(0, Math.round(value))
 }
 
-export function useWeight(key: string, defaultValue: number, even: boolean) {
-  const step = even ? 2 : 1
+export function useWeight(key: string, defaultValue: number) {
   const storageKey = `weight_${key}`
 
   const [value, setValue] = useState(() => {
     const saved = readExerciseValue(storageKey)
-    return clamp(saved ?? defaultValue, even)
+    return clamp(saved ?? defaultValue)
   })
 
   const set = (val: number) => {
-    const clamped = clamp(val, even)
+    const clamped = clamp(val)
     if (clamped === value) return
     saveExerciseValue(storageKey, clamped)
     setValue(clamped)
   }
 
-  return { value, step, set }
+  return { value, set }
 }

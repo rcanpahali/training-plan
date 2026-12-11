@@ -3,6 +3,7 @@ import DayPanel from './components/DayPanel'
 import Lightbox from './components/Lightbox'
 import TabBar from './components/TabBar'
 import { days, type Exercise } from './data/exercises'
+import { useDailyCompletion } from './hooks/useDailyCompletion'
 
 function defaultTabForToday() {
   const index = days.findIndex((day) => day.weekday === new Date().toLocaleDateString('en-US', { weekday: 'long' }))
@@ -15,6 +16,7 @@ export default function App() {
     return saved !== null ? parseInt(saved, 10) : defaultTabForToday()
   })
   const [selected, setSelected] = useState<Exercise | null>(null)
+  const { isComplete, setComplete } = useDailyCompletion()
 
   const selectTab = (i: number) => {
     setActiveTab(i)
@@ -25,7 +27,14 @@ export default function App() {
     <div className="flex flex-col h-dvh">
       <div className="flex-1 overflow-hidden">
         {days.map((day, i) => (
-          <DayPanel key={day.label} day={day} active={i === activeTab} onEnlarge={setSelected} />
+          <DayPanel
+            key={day.label}
+            day={day}
+            active={i === activeTab}
+            isComplete={isComplete}
+            setComplete={setComplete}
+            onEnlarge={setSelected}
+          />
         ))}
       </div>
       <TabBar days={days} activeIndex={activeTab} onSelect={selectTab} />

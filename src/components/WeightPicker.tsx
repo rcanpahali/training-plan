@@ -1,18 +1,17 @@
 import styled from '@emotion/styled'
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useWeight } from '../hooks/useWeight'
 
 interface WeightPickerProps {
   exerciseKey: string
   defaultValue: number
-  even: boolean
   active: boolean
 }
 
 const ITEM_WIDTH = 56
 const MAX_WEIGHT = 200
 const SETTLE_MS = 120
-const STEP_JUMP = 3 // items nudged per tap of the +/- buttons
+const weights = Array.from({ length: MAX_WEIGHT + 1 }, (_, weight) => weight)
 
 const PickerWrap = styled.div`
   position: relative;
@@ -93,17 +92,12 @@ const StepButton = styled.button`
   }
 `
 
-export default function WeightPicker({ exerciseKey, defaultValue, even, active }: WeightPickerProps) {
-  const { value, step, set } = useWeight(exerciseKey, defaultValue, even)
+export default function WeightPicker({ exerciseKey, defaultValue, active }: WeightPickerProps) {
+  const { value, set } = useWeight(exerciseKey, defaultValue)
   const scrollRef = useRef<HTMLDivElement>(null)
   const settleTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
 
-  const values = useMemo(() => {
-    const count = Math.floor(MAX_WEIGHT / step) + 1
-    return Array.from({ length: count }, (_, i) => i * step)
-  }, [step])
-
-  const [activeIndex, setActiveIndex] = useState(() => Math.round(value / step))
+  const [activeIndex, setActiveIndex] = useState(value)
   // Mirrors activeIndex but updates synchronously, so rapid taps compute from the
   // real current position instead of a stale render closure.
   const activeIndexRef = useRef(activeIndex)
@@ -141,7 +135,7 @@ export default function WeightPicker({ exerciseKey, defaultValue, even, active }
 
   const goToIndex = (index: number) => {
     activeIndexRef.current = index
-    set(values[index])
+    set(index)
     programmaticScroll.current = true
     scrollRef.current?.scrollTo({ left: index * ITEM_WIDTH, behavior: 'smooth' })
     armSettle(index)
@@ -152,7 +146,7 @@ export default function WeightPicker({ exerciseKey, defaultValue, even, active }
     // target directly, so the highlight can't get ahead of a still-animating scroll.
     const el = scrollRef.current
     if (!el) return
-    const index = Math.min(values.length - 1, Math.max(0, Math.round(el.scrollLeft / ITEM_WIDTH)))
+    const index = Math.min(MAX_WEIGHT, Math.max(0, Math.round(el.scrollLeft / ITEM_WIDTH)))
     setActiveIndex(index)
 
     if (programmaticScroll.current) {
@@ -162,36 +156,36 @@ export default function WeightPicker({ exerciseKey, defaultValue, even, active }
 
     activeIndexRef.current = index
     clearTimeout(settleTimer.current)
-    settleTimer.current = setTimeout(() => set(values[index]), SETTLE_MS)
+    settleTimer.current = setTimeout(() => set(index), SETTLE_MS)
   }
 
   const nudge = (dir: 1 | -1) => {
-    goToIndex(Math.min(values.length - 1, Math.max(0, activeIndexRef.current + dir * STEP_JUMP)))
+    goToIndex(Math.min(MAX_WEIGHT, Math.max(0, activeIndexRef.current + dir)))
   }
 
   return (
-    <div className="mt-3 flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
+    <div className="mt-3 flex items-center gap-2">
       <StepButton type="button" onClick={() => nudge(-1)} aria-label="Decrease weight">
         −
       </StepButton>
       <PickerWrap>
         <PickerScroll ref={scrollRef} onScroll={handleScroll}>
           <Spacer />
-          {values.map((n, i) => {
-            const dist = Math.abs(i - activeIndex)
+          {weights.map((weight) => {
+            const dist = Math.abs(weight - activeIndex)
             const isActive = dist === 0
             return (
               <Item
-                key={n}
+                key={weight}
                 className={`font-display tabular ${isActive ? 'font-extrabold' : 'font-bold'}`}
                 style={{
                   opacity: dist === 0 ? 1 : dist === 1 ? 0.5 : 0.28,
                   color: isActive ? 'var(--accent)' : 'var(--text-muted)',
                   fontSize: isActive ? 19 : 15,
                 }}
-                onClick={() => goToIndex(i)}
+                onClick={() => goToIndex(weight)}
               >
-                {n}
+                {weight}
               </Item>
             )
           })}

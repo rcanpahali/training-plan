@@ -1,5 +1,7 @@
 # Gym Program - Exercises
 
+Weight pickers use one-unit increments for every exercise.
+
 # Monday - Upper A (Strength)
 
 | Exercise                   | Sets x Reps | Alternative           |

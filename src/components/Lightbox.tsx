@@ -1,5 +1,5 @@
 import styled from '@emotion/styled'
-import { useState, type MouseEvent } from 'react'
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 import type { Exercise } from '../data/exercises'
 
 interface LightboxProps {
@@ -7,7 +7,7 @@ interface LightboxProps {
   onClose: () => void
 }
 
-const CopyBtn = styled.span`
+const CopyBtn = styled.button`
   font-size: 20px;
   color: var(--text-muted);
   cursor: pointer;
@@ -26,31 +26,76 @@ const CopyBtn = styled.span`
 `
 
 export default function Lightbox({ exercise, onClose }: LightboxProps) {
-  const [copied, setCopied] = useState(false)
-
   if (!exercise) return null
+
+  return <ImageDetails key={exercise.key} exercise={exercise} onClose={onClose} />
+}
+
+function ImageDetails({ exercise, onClose }: { exercise: Exercise; onClose: () => void }) {
+  const [copied, setCopied] = useState(false)
+  const titleId = useId()
+  const closeRef = useRef<HTMLButtonElement>(null)
+  const copyTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
+
+  useEffect(() => {
+    const opener = document.activeElement
+    closeRef.current?.focus({ preventScroll: true })
+
+    return () => {
+      clearTimeout(copyTimer.current)
+      if (opener instanceof HTMLElement) opener.focus({ preventScroll: true })
+    }
+  }, [])
 
   const query = encodeURIComponent(exercise.name + ' exercise')
 
-  const copyName = (e: MouseEvent) => {
-    e.stopPropagation()
+  const copyName = () => {
     navigator.clipboard.writeText(exercise.name).then(() => {
       setCopied(true)
-      setTimeout(() => setCopied(false), 1500)
+      clearTimeout(copyTimer.current)
+      copyTimer.current = setTimeout(() => setCopied(false), 1500)
     })
+  }
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === 'Escape') {
+      event.preventDefault()
+      onClose()
+    }
+    if (event.key !== 'Tab') return
+
+    const controls = event.currentTarget.querySelectorAll<HTMLElement>('button, a[href]')
+    const first = controls[0]
+    const last = controls[controls.length - 1]
+    const boundary = event.shiftKey ? first : last
+    if (document.activeElement === boundary) {
+      event.preventDefault()
+      const next = event.shiftKey ? last : first
+      next.focus()
+    }
   }
 
   return (
     <div
-      className="fixed inset-0 bg-black/95 z-50 flex flex-col items-center justify-center p-6 gap-5"
-      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={titleId}
+      className="fixed inset-0 bg-black/95 z-50 flex flex-col items-center justify-center p-6 gap-5 [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-2"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose()
+      }}
+      onKeyDown={handleKeyDown}
     >
-      <div
+      <button
+        ref={closeRef}
+        type="button"
+        aria-label="Close image details"
+        onClick={onClose}
         className="absolute right-4 flex items-center justify-center w-11 h-11 rounded-full bg-[var(--bg-raised)] border border-[var(--line)] text-xl text-[var(--text-muted)] cursor-pointer"
         style={{ top: 'calc(var(--safe-top) + 16px)' }}
       >
         ✕
-      </div>
+      </button>
       <img
         src={exercise.image}
         alt={exercise.name}
@@ -59,17 +104,22 @@ export default function Lightbox({ exercise, onClose }: LightboxProps) {
       />
       <div className="text-xs text-[var(--text-muted)] text-center">
         Artwork by{' '}
-        <a href="https://alexmollard.github.io/Open-Exercise-Art/" target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="underline">
+        <a href="https://alexmollard.github.io/Open-Exercise-Art/" target="_blank" rel="noreferrer" className="underline">
           Open Exercise Art / Alex Mollard
         </a>
         {' · '}
-        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="underline">
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer" className="underline">
           CC BY-SA 4.0
         </a>
       </div>
       <div className="flex items-center gap-3">
-        <span className="text-lg font-semibold text-[var(--text)] text-center">{exercise.name}</span>
-        <CopyBtn className={copied ? 'copied' : ''} onClick={copyName}>
+        <span id={titleId} className="text-lg font-semibold text-[var(--text)] text-center">{exercise.name}</span>
+        <CopyBtn
+          type="button"
+          aria-label={copied ? 'Exercise name copied' : 'Copy exercise name'}
+          className={copied ? 'copied' : ''}
+          onClick={copyName}
+        >
           ⎘
         </CopyBtn>
       </div>
@@ -78,7 +128,6 @@ export default function Lightbox({ exercise, onClose }: LightboxProps) {
           href={`https://www.youtube.com/results?search_query=${query}`}
           target="_blank"
           rel="noreferrer"
-          onClick={(e) => e.stopPropagation()}
           className="flex-1 text-center py-3.5 rounded-xl text-sm font-semibold text-[#ff6b6b] bg-red-900/30 border border-red-700/40"
         >
           YouTube
@@ -87,7 +136,6 @@ export default function Lightbox({ exercise, onClose }: LightboxProps) {
           href={`https://www.google.com/search?q=${query}`}
           target="_blank"
           rel="noreferrer"
-          onClick={(e) => e.stopPropagation()}
           className="flex-1 text-center py-3.5 rounded-xl text-sm font-semibold text-[#7ab3ff] bg-blue-900/30 border border-blue-700/40"
         >
           Google

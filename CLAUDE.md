@@ -7,7 +7,7 @@
 Always do it in this order:
 
 1. Update `plan.md` first
-2. Update `src/data/exercises.ts` to match (with correct exercise images and the exercise `key`, `sets`, `default` weight, and `even` step)
+2. Update `src/data/exercises.ts` to match (with correct exercise images and the exercise `key`, `sets`, and `default` weight)
 
 This keeps the two files in sync and avoids mistakes.
 

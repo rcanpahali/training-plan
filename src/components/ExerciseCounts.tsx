@@ -64,7 +64,6 @@ export default function ExerciseCounts({ id, sets, reps, onChange, onClose }: Ex
       role="group"
       aria-label="Sets and reps"
       className="mt-2.5 grid grid-cols-[max-content_minmax(0,max-content)] items-center gap-x-2 gap-y-1.5 rounded-xl bg-[var(--bg-raised)] px-3 py-2.5 text-left"
-      onClick={(event) => event.stopPropagation()}
       onKeyDown={(event) => {
         if (event.key === 'Escape') {
           event.preventDefault()
